@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MayorInn - Tu asistente bancario paso a paso </title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside class="presentacion">
+        <div class="logo"><img class="logo-badge" src="MayorInn.gif" alt="Logo de MayorInn"> MayorInn</div>
+        <p>El asistente que acompaña a los adultos mayores, <strong> paso a paso</strong>, para usar el cajero y el banco con 
+            confianza - sin pedir ayuda a desconocidos y sin riesgos de fraude.</p>
+        <div class="nota">
+            <strong>Importante:</strong> MayorInn <u>no es un banco</u>. Nunca pide tu tarjeta, tu NIP ni tus datos. Solo te enseña.
+        </div>
+    </aside>
+
+    <!-- Interfaz de celular -->
+     <div class="telefono">
+        <div class="notch"></div>
+        <div class="pantalla" id="pantalla">
+            <div class="barra">
+                <button class="boton-volver oculto" id="botonVolver" onclick="irInicio()"> Menú</button>
+            <div class="titulo" id="tituloBarra">MayorInn</div>
+        </div>
+
+        <!-- Inicio -->
+         <div class="contenido" id="vista-inicio">
+            <p class="saludo"> Hola 👋 <br><strong>¿Que desea aprender hoy?</strong><br> Toque un botón grande:</p>
+            <button class="boton-escuchar" onclick="hablar ('Hola. Bienvenidos a MayorInn. Toque uno de los botones grandes. Puede aprender a retirar dinero, a depositar dinero, o a protegerse de fraudes. En ajustes puede hacer la letra más grande.', this)">Escuchar esta pantalla</button>
+
+            <button class="boton-menu" onclick="abrirTutorial('retirar')">
+                <span class="icono ic-retirar">💵</span>
+                <span>Retirar dinero<small>DEl. cajero automático, paso a paso</small></span>
+            </button>
+
+            <button class="boton-menu" onclick="abrirTutorial('depositar')">
+                <span class="icono ic-depositar">🏦</span>
+                <span>Depositar dinero<small>En cajero o en ventanilla</small></span>
+            </button>
+
+            <button class="boton-menu" onclick="irVista('fraudes', 'Evitar fraudes')">
+                <span class="icono ic-fraude">🛡️</span>
+                <span>Evitar fraudes<small>Reglas de oro para protegerse</small></span>
+            </button>
+
+            <button class="boton-menu" onclick="irVista('ajustes', 'Ajustes')">
+                <span class="icono ic-ajustes">⚙️</span>
+                <span>Ajustes<small>Letra más grande y contraste</small></span>
+            </button>
+         </div>
+
+         <!-- Tutorial paso a paso -->
+          <div class="contenido oculto" id="vista-tutorial">
+            <div class="progreso-texto" id="textoProgreso">Paso 1 de 6</div>
+            <div class="progreso-barra"> <div id="barraProgreso" style="width:16%"></div>
+          </div>
+
+          <div class="tarjeta-paso">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div class="numero-paso" id="numeroPaso"> 1 </div>
+                <div class="emoji" id="emojiPaso">🚶</div>
+            </div>
+            <h3 id="tituloPaso"></h3>
+            <p id="textoPaso"></p>
+            <div class="consejo oculto" id="consejoPaso"></div>
+            <div class="alerta-paso oculto" id="alertaPaso"></div>
+          </div>
+          
+          <button class="boton-escuchar" id="botonEscucharPaso" onclick="escucharPaso(this)"> 🔊 Escuchar este paso</button>
+
+          <div class="nav-pasos">
+            <button class="boton-nav boton-anterior" id="botonAnterior" onclick="cambiarPaso(-1)"> Anterior</button>
+            <button class="boton-nav boton-siguiente" id="botonSiguiente" onclick="cambiarPaso(1)"> Siguiente</button>
+          </div>
+     </div>
+
+     <!-- Fraudes -->
+      <div class="contenido oculto" id="vista-fraudes">
+        <button class="boton-escuchar" onclick="hablar(TEXTO_FRAUDES, this)"> 🔊 Escuchar todas las reglas </button>
+
+        <div class="regla-fraude"><span class="icono-f">🔓</span>
+            <div><strong>Su NIP es secreto</strong>
+                <p>El banco Nunca le pedira su NIP por teléfono, mensaje o correo. No lo diga a nadie, ni a alguien que diga ser del banco.</p></div>
+        </div>
+
+        <div class="regla-fraude"><span class="icono-f">🙅‍♂️</span>
+            <div><strong>No acepte "ayuda" de extraños en el cajero</strong>
+                <p>Si alguien se ofrece a ayudarle en el cajero diga "No, gracias" y guarde su tarjeta. Mejor pida ayuda al personal del banco adentro de la sucursal.</p>
+            </div>
+        </div>
+
+        <div class="regla-fraude"><span class="icono-f">📞</span>
+            <div><strong>Cuidado con llamadas en "premio" o "problemas"</strong>
+                <p>Si le llama diciendo que ganó un premio o que hay un problema con su cuenta, cuelge. Llame usted mismo al número que está al reverso de su tarjeta.</p></div>
+        </div>
+
+        <div class="regla-fraude"><span class="icono-f">✉️</span>
+            <div><strong>No toque enlaces de mensajes</strong>
+                <p>El banco no manda enlaces por mensajes para "verificar su cuenta". Si recibe uno, bórrelo sin tocarlo.</p></div>
+        </div>
+
+        <div class="regla-fraude"><span class="icono-f">🧑‍🧑‍🧒</span>
+            <div><strong>Ante la duda, consulte a alguien de confianza</strong>
+                <p>Nunca decida con prisa. Si algo lo presiona a actuar "ya mismo", casi seguro es un fraude.</p></div>
+        </div>
+    </div>
+
+    <!-- Ajustes -->
+     <div class="contenido oculto" id="vista-ajustes">
+        <button class="boton-escuchar" onclick="hablar('Aquí puede hacer la letra más grande, activar el modo de alto contraste para mejor, y cambiar la velocidad de la voz.', this)">
+            🔊 Escuchar esta pantalla
+        </button>
+
+        <div class="grupo-ajuste">
+            <h3> 🔤 Tamaño de la letra </h3>
+            <div class="opciones" id="opcionesTexto">
+                <button class="boton-opcion t-normal" onclick="ponerTamano(20,this)">Normal</button>
+                <button class="boton-opcion t-grande" onclick="ponerTamano(25,this)">Grande</button>
+                <button class="boton-opcion t-muygrande" onclick="ponerTamano(30,this)">Muy grande</button> 
+            </div>
+        </div>
+
+        <div class="grupo-ajuste">
+            <h3>Alto contraste (para ver mejor)</h3>
+            <div class="opciones" id="opcionesContraste">
+                <button class="boton-opcion activo" onclick="ponerContraste(false,this)">Apagado</button>
+                <button class="boton-opcion" onclick="ponerContraste(true,this)">Encendido</button>
+            </div>
+        </div>
+
+        <div class="grupo-ajuste">
+            <h3> Velocidad de la voz </h3>
+            <div class="opciones" id="opcionesVoz">
+                <button class="boton-opcion" onclick="ponerVelocidad(0.3,this)">Lenta</button>
+                <button class="boton-opcion activo" onclick="ponerVelocidad(0.9,this)">Normal</button>
+            </div>
+        </div>
+     </div>
+
+    </div>
+   </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

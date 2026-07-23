@@ -1,0 +1,279 @@
+:root{
+    --marfil: #FDFBF4;
+    --tinta: #1E2A32;
+    --teal: #16697A;
+    --teal-oscuro: #0E4A56;
+    --ambar: #FFB020;
+    --ambar-oscuro: #E09000;
+    --verde: #2E7D4F;
+    --verde-claro: #E4F3EA;
+    --rojo: #C0392B;
+    --rojo-claro: #FBEAE7;
+    --gris: #5B6B74;
+    --borde: #D8D2C4;
+    --fs-base: 20px;
+    --radius: 18px;
+}
+
+*{margin: 0; padding: 0; box-sizing: border-box;}
+body{
+    font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+    background: linear-gradient(160deg, #0E4A56 0%, #16697A 55%, #1E7E8F 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 40px 24px;
+    flex-wrap: wrap;
+}
+
+/* --- Presentacion del lado izquierdo --- */
+.presentacion{max-width: 420px; color: #F3EFE2;}
+.presentacion .logo{
+    font-family: 'Lexend', sans-serif;
+    font-weight: 700;
+    font-size: 44px;
+    letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 14px;
+}
+
+.logo-badge{
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #FDFBF4;
+    object-fit: cover;
+    border: 3px solid var(--ambar);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+}
+
+.presetacion p{
+    margin-top: 18px; font-size: 19px;line-height: 1.55; color: #DDEAEC;
+}
+
+.presentacion .nota{
+    margin-top: 22px;
+    background: rgba(255, 255, 255, .10);
+    border: 1.5px solid rgba(255, 255, 255, .25);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 16.5px;
+}
+
+.presentacion .nota strong{color: var(--ambar);}
+
+/* ---- Marco para el celular ----*/
+.telefono{
+    width: 400px;
+    max-width: 96vw;
+    height: 820px;
+    max-height: 92vh;
+    background: #10181c;
+    border-radius: 52px;
+    padding: 14px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .45), inset 0 0 0 2px #2A3940;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.notch{
+    position:  absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 26px; background: #10181C; border-radius: 20px; z-index: 50;
+}
+
+.pantalla{
+    width: 100%; height: 100%;
+    background: var(--marfil);
+    border-radius: 40px;
+    overflow: hidden;
+    display: flex; flex-direction:column;
+    font-size: var(--fs-base);
+    color: var(--tinta);
+}
+
+/* --- Barra superior de la app --- */
+.barra{
+    background: var(--teal);
+    color: #fff;
+    padding: 38px 18px 14px;
+    display: flex;align-items: center; gap: 10px;
+}
+
+.barra .titulo{
+    font-family: 'Lexend', sans-serif; font-weight: 600;
+    font-size: 1.05em; flex: 1; line-height: 1.2;
+}
+
+.boton-volver{
+    background: rgba(255, 255, 255, .18);
+    border: 2px solid rgba(255, 255, 255, .55);
+    color: #fff; border-radius: 12px;
+    font-size: .85em; font-weight: 700;
+    padding: 8px 14px; cursor: pointer;
+    font-family: inherit;
+}
+
+.boton-volver:focus-visible{outline: 3px solid var(--ambar);outline-offset:  2px;}
+
+/* --- Contenido con scroll --- */
+.contenido{
+    flex: 1; overflow-y: auto; padding: 18px 18px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+}
+
+/* ---- Boton de escuchar ---- */
+.boton-escuchar{
+    display: flex;align-items: center; justify-content: center; gap: 10px;
+    background: var(--verde);
+    color: #fff; border: none; border-radius: var(--radius);
+    padding: 14px; font-size: 1em; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+    box-shadow: 0 4px 0 #1D5537;
+}
+
+.boton-escuchar:active{transform: translateY(3px); box-shadow: 0 1px 0 #1D5537;}
+.boton-escuchar:focus-visible{outline: 3px solid var(--tinta);outline-offset: 2px;}
+.boton-escuchar.hablando{background: var(--rojo); box-shadow: 0 4px 0 #8B291E;}
+
+/* ---- Menú principal ---- */
+.saludo{font-size: 1.15em; line-height: 1.4;}
+.saludo strong{font-family: 'Lexend', sans-serif;}
+.boton-menu{
+    display: flex; align-items: center; gap: 16px;
+    width: 100%; text-align: left;
+    background: #fff;
+    border: 2.5px solid var(--borde);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    font-size: 1em; font-weight: 700; color: var(--tinta);
+    font-family: inherit; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(30, 42, 50, .10);
+}
+
+.boton-menu:focus-visible{outline: 3px solid var(--teal);outline-offset: 2px;}
+.boton-menu .icono{
+    width: 56px; height: 56px; border-radius:  14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+
+.boton-menu small{display: block; font-weight: 400; color: var(--gris); font-size: .78em; margin-top: 2px;}
+.ic-retirar{background: #FFF0D2;}
+.ic-depositar{background: #E4F3EA;}
+.ic-fraude{background: var(--rojo-claro);}
+.ic-ajustes{background: #E3EDF0;}
+
+/* ---- Pantalla de paso a paso ----*/
+.progreso-texto{
+    font-family: 'Lexend', sans-serif; font-weight: 600;
+    color: var(--teal-oscuro); font-size: .9em;
+}
+
+.progreso-barra{
+    height: 14px; background: #E7E1D2; border-radius: 99px; overflow: hidden;
+}
+
+.progreso-barra div{height: 100%; background: var(--ambar); border-radius: 99px; transition: width .3s;}
+.tarjeta-paso{
+    background: #fff; border: 2.5px solid var(--borde);
+    border-radius: var(--radius); padding: 22px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    flex: 1; 
+}
+
+.numero-paso{
+    width: 64px; height: 64px; border-radius: 50%;
+    background:  var(--teal); color: #fff;
+    font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1.5em;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.tarjeta-paso .emoji{font-size: 52px; line-height: 1;}
+.tarjeta-paso h3{font-family: 'Lexend', sans-serif; font-size: 1.1em; line-height: 1.3;}
+.tarjeta-paso p{line-height: 1.55;}
+.consejo{
+    background: var(--verde-claro);
+    border-left: 6px solid var(--verde);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: .9em; line-height: 1.5;
+}
+
+.alerta-paso{
+    background: var(--rojo-claro);
+    border-left: 6px solid var(--rojo);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: .9em; line-height: 1.5; font-weight: 700;
+}
+
+.nav-pasos{display: flex; gap: 12px;}
+.boton-nav{
+    flex: 1; padding: 18px 10px;
+    border-radius: var(--radius); border: none;
+    font-family: inherit; font-size: 1em; font-weight: 700; cursor: pointer;
+}
+
+.boton-nav:focus-visible{outline: 3px solid var(--tinta); outline-offset: 2px;}
+.boton-anterior{background: #E7E1D2; color: var(--tinta); box-shadow: 0 4px 0 #C9C2B0;}
+.boton-siguiente{background: var(--ambar); color: var(--tinta); box-shadow: 0 4px 0 var(--ambar-oscuro);}
+.boton-nav:active{transform: translateY(3px);box-shadow: none;}
+.boton-nav:disabled{opacity: .4; cursor: not-allowed;}
+
+/* ---- Fraude ---- */
+.regla-fraude{
+    background: #fff; border: 2.5px solid var(--rojo);
+    border-radius: var(--radius); padding: 16px;
+    display: flex; gap: 14px; align-items: flex-start;
+}
+
+.regla-fraude .icono-f{font-size: 30px; flex-shrink: 0;}
+.regla-fraude strong{display: block; margin-bottom: 4px; font-family: 'Lexend', sans-serif; font-size: .95em;}
+.regla-fraude p{font-size: .88em;line-height: 1.5;color: var(--tinta);}
+
+/* ----- Ajustes ----- */
+.grupo-ajuste{
+    background: #fff; border: 2.5px solid var(--borde);
+    border-radius: var(--radius); padding: 16px;
+}
+.grupo-ajuste h3{font-family: 'Lexend', sans-serif; font-size: .95em; margin-bottom: 12px;}
+.opciones{display: flex; gap: 10px;}
+.boton-opcion{
+    flex: 1; padding: 14px 6px; border-radius: 12px;
+    border: 2.5px solid var(--borde); background: #FDFBF4;
+    font-family: inherit; font-weight: 700; color: var(--tinta); cursor: pointer;
+}
+
+.boton-opcion.activo{background: var(--teal); color: #fff; border-color: var(--teal);}
+.boton-opcion:focus-visible{outline: 3px solid var(--ambar); outline-offset: 2px;}
+.t-normal{font-size: 16px;} .t-grande{font-size: 19px;} .t-muygrande{font-size: 22px;}
+
+/* ---- Alto contraste ----*/
+.pantalla.contraste{
+    background: #000; color: #FFF176;
+    --tinta: #FFF176; --gris: #FFE28A; --borde: #FFF176; --marfil: #000;
+}
+
+.pantalla.contraste .barra{background: #000; border-bottom: 3px solid #FFF176;}
+.pantalla.contraste .boton-menu,
+.pantalla.contraste .tarjeta-paso,
+.pantalla.contraste .grupo-ajuste,
+.pantalla.contraste .regla-fraude{background: #000; color: #FFF176;}
+.pantalla.contraste .boton-menu small{color: #FFE28A;}
+.pantalla.contraste .icono{background: #1A1A00 !important;}
+.pantalla.contraste .consejo{background: #0A2A14; color: #B9F6CA;}
+.pantalla.contraste .alerta-paso{background: #33000A; color: #FF8A80;}
+.pantalla.contraste .boton-anterior{background: #222; color: #FFF176; box-shadow: 0 4px 0 #555;}
+.pantalla.contraste .boton-opcion{background: #000; color: #FFF176;}
+.pantalla.contraste .boton-opcion.activo{background: #FFF176; color: #000; border-color: #FFF176;}
+.pantalla.contraste .progreso-barra{background: #333;}
+.pantalla.contraste .regla-fraude p{color: #FFE28A;}
+
+.oculto{display: none !important;}
+
+@media (max-width:900px){
+    body{padding: 16px 8px; gap: 24px;}
+    .prensetacion{max-width: 400px; text-align: center;}
+    .prensetacion .logo{justify-content: center; font-size: 34px;}
+    .telefono{height: 88vh;}
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{transition: none !important;}
+}
