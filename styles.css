@@ -1,0 +1,464 @@
+:root{
+    --marfil: #FDFBF4;
+    --tinta: #1E2A32;
+    --teal: #16697A;
+    --teal-oscuro: #0E4A56;
+    --ambar: #FFB020;
+    --ambar-oscuro: #E09000;
+    --verde: #2E7D4F;
+    --verde-claro: #E4F3EA;
+    --rojo: #C0392B;
+    --rojo-claro: #FBEAE7;
+    --gris: #3F4C54;      /* antes #5B6B74 (5.5:1). Con cataratas los grises medios se "lavan": ahora 8.9:1 */
+    --borde: #A79F8C;     /* antes #D8D2C4 (1.4:1): los bordes de botones casi no se veían */
+    --fs-base: 22px;
+    --radius: 18px;
+}
+
+*{margin: 0; padding: 0; box-sizing: border-box;}
+body{
+    font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+    background: linear-gradient(160deg, #0E4A56 0%, #16697A 55%, #1E7E8F 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 40px 24px;
+    flex-wrap: wrap;
+}
+
+/* --- Presentacion del lado izquierdo --- */
+.presentacion{max-width: 420px; color: #F3EFE2;}
+.presentacion .logo{
+    font-family: 'Lexend', sans-serif;
+    font-weight: 700;
+    font-size: 44px;
+    letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 14px;
+}
+
+.logo-badge{
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #FDFBF4;
+    object-fit: cover;
+    border: 3px solid var(--ambar);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+}
+
+.presentacion p{
+    margin-top: 18px; font-size: 20px;line-height: 1.55; color: #FFFFFF;
+}
+
+.presentacion .nota{
+    margin-top: 22px;
+    background: rgba(255, 255, 255, .10);
+    border: 1.5px solid rgba(255, 255, 255, .25);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 19px; line-height: 1.5; color: #fff;
+}
+
+.presentacion .nota strong{color: var(--ambar);}
+
+/* ---- Marco para el celular ----*/
+.telefono{
+    width: 400px;
+    max-width: 96vw;
+    height: 820px;
+    max-height: 92vh;
+    background: #10181c;
+    border-radius: 52px;
+    padding: 14px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .45), inset 0 0 0 2px #2A3940;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.notch{
+    position:  absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 26px; background: #10181C; border-radius: 20px; z-index: 50;
+}
+
+.pantalla{
+    width: 100%; height: 100%;
+    background: var(--marfil);
+    border-radius: 40px;
+    overflow: hidden;
+    display: flex; flex-direction:column;
+    font-size: var(--fs-base);
+    color: var(--tinta);
+    position: relative;
+}
+
+/* --- Barra superior de la app --- */
+.barra{
+    background: var(--teal);
+    color: #fff;
+    padding: 38px 18px 14px;
+    display: flex;align-items: center; gap: 10px;
+}
+
+.barra .titulo{
+    font-family: 'Lexend', sans-serif; font-weight: 600;
+    font-size: 1.05em; flex: 1; line-height: 1.2;
+}
+.barra .titulo:focus{outline: none;}
+.barra .titulo:focus-visible{outline: 3px solid var(--ambar); outline-offset: 4px; border-radius: 4px;}
+
+.boton-volver{
+    background: var(--teal-oscuro);
+    border: 2px solid #fff;
+    color: #fff; border-radius: 12px;
+    font-size: .85em; font-weight: 700;
+    min-height: 52px; padding: 8px 14px; cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+}
+
+.boton-volver:focus-visible{outline: 3px solid var(--ambar);outline-offset:  2px;}
+
+/* --- Contenido con scroll --- */
+.contenido{
+    flex: 1; overflow-y: auto; padding: 18px 18px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+}
+
+/* ---- Boton de escuchar ---- */
+.boton-escuchar{
+    display: flex;align-items: center; justify-content: center; gap: 10px;
+    background: var(--verde);
+    color: #fff; border: none; border-radius: var(--radius);
+    padding: 14px; font-size: 1em; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+    box-shadow: 0 4px 0 #1D5537;
+}
+
+.boton-escuchar:active{transform: translateY(3px); box-shadow: 0 1px 0 #1D5537;}
+.boton-escuchar:focus-visible{outline: 3px solid var(--tinta);outline-offset: 2px;}
+.boton-escuchar.hablando{background: var(--rojo); box-shadow: 0 4px 0 #8B291E;}
+
+/* ---- Menú principal ---- */
+.saludo{font-size: 1.15em; line-height: 1.4;}
+.saludo strong{font-family: 'Lexend', sans-serif;}
+.boton-menu{
+    display: flex; align-items: center; gap: 16px;
+    width: 100%; text-align: left;
+    background: #fff;
+    border: 2.5px solid var(--borde);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    font-size: 1em; font-weight: 700; color: var(--tinta);
+    font-family: inherit; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(30, 42, 50, .10);
+}
+
+.boton-menu:focus-visible{outline: 3px solid var(--teal);outline-offset: 2px;}
+.boton-menu .icono{
+    width: 56px; height: 56px; border-radius:  14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+
+.boton-menu small{display: block; font-weight: 400; color: var(--gris); font-size: .78em; margin-top: 2px;}
+.ic-retirar{background: #FFF0D2;}
+.ic-depositar{background: #E4F3EA;}
+.ic-fraude{background: var(--rojo-claro);}
+.ic-ajustes{background: #E3EDF0;}
+
+/* ---- Pantalla de paso a paso ----*/
+.progreso-texto{
+    font-family: 'Lexend', sans-serif; font-weight: 600;
+    color: var(--teal-oscuro); font-size: .9em;
+}
+
+.progreso-barra{
+    height: 14px; background: #E7E1D2; border-radius: 99px; overflow: hidden;
+}
+
+.progreso-barra div{height: 100%; background: var(--ambar); border-radius: 99px; transition: width .3s;}
+.tarjeta-paso{
+    background: #fff; border: 2.5px solid var(--borde);
+    border-radius: var(--radius); padding: 22px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    flex: 1; 
+}
+
+.numero-paso{
+    width: 64px; height: 64px; border-radius: 50%;
+    background:  var(--teal); color: #fff;
+    font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1.5em;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.cabeza-paso{display: flex; align-items: center; gap: 14px;}
+.tarjeta-paso .emoji{font-size: 52px; line-height: 1;}
+.tarjeta-paso h3{font-family: 'Lexend', sans-serif; font-size: 1.1em; line-height: 1.3;}
+.tarjeta-paso p{line-height: 1.55;}
+.consejo{
+    background: var(--verde-claro);
+    border-left: 6px solid var(--verde);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: .9em; line-height: 1.5;
+}
+
+.alerta-paso{
+    background: var(--rojo-claro);
+    border-left: 6px solid var(--rojo);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: .9em; line-height: 1.5; font-weight: 700;
+}
+
+.nav-pasos{display: flex; gap: 12px;}
+.boton-nav{
+    flex: 1; padding: 18px 10px;
+    border-radius: var(--radius); border: none;
+    font-family: inherit; font-size: 1em; font-weight: 700; cursor: pointer;
+}
+
+.boton-nav:focus-visible{outline: 3px solid var(--tinta); outline-offset: 2px;}
+.boton-anterior{background: #E7E1D2; color: var(--tinta); box-shadow: 0 4px 0 #C9C2B0;}
+.boton-siguiente{background: var(--ambar); color: var(--tinta); box-shadow: 0 4px 0 var(--ambar-oscuro);}
+.boton-nav:active{transform: translateY(3px);box-shadow: none;}
+.boton-nav:disabled{opacity: .45; cursor: not-allowed; box-shadow: none;}
+
+/* ---- Fraude ---- */
+.regla-fraude{
+    background: #fff; border: 2.5px solid var(--rojo);
+    border-radius: var(--radius); padding: 16px;
+    display: flex; gap: 14px; align-items: flex-start;
+}
+
+.regla-fraude .icono-f{font-size: 30px; flex-shrink: 0;}
+.regla-fraude strong{display: block; margin-bottom: 4px; font-family: 'Lexend', sans-serif; font-size: .95em;}
+.regla-fraude p{font-size: .88em;line-height: 1.5;color: var(--tinta);}
+
+/* ----- Ajustes ----- */
+.grupo-ajuste{
+    background: #fff; border: 2.5px solid var(--borde);
+    border-radius: var(--radius); padding: 16px;
+}
+.grupo-ajuste h3{font-family: 'Lexend', sans-serif; font-size: .95em; margin-bottom: 12px;}
+.opciones{display: flex; flex-wrap: wrap; gap: 12px;}
+.boton-opcion{
+    flex: 1 1 0; min-width: 5.5em; min-height: 56px; padding: 12px 8px; border-radius: 12px;
+    border: 2.5px solid var(--borde); background: #FDFBF4;
+    /* Antes no tenía font-size: los <button> NO heredan tamaño y salían a 13 px */
+    font-family: inherit; font-size: .9em; line-height: 1.2; font-weight: 700; color: var(--tinta); cursor: pointer;
+}
+
+/* El seleccionado se distingue también por la palomita, no solo por el color */
+.boton-opcion.activo{background: var(--teal); color: #fff; border-color: var(--teal);}
+.boton-opcion.activo::before{content: "✓ ";}
+.boton-opcion:focus-visible{outline: 3px solid var(--ambar); outline-offset: 2px;}
+/* Muestra de cada tamaño, sin bajar de 18 px */
+.t-normal{font-size: 18px;} .t-grande{font-size: 22px;} .t-muygrande{font-size: 26px;}
+
+/* ---- Alto contraste ----*/
+.pantalla.contraste{
+    background: #000; color: #FFF176;
+    --tinta: #FFF176; --gris: #FFE28A; --borde: #FFF176; --marfil: #000;
+}
+
+.pantalla.contraste .barra{background: #000; border-bottom: 3px solid #FFF176;}
+.pantalla.contraste .boton-menu,
+.pantalla.contraste .tarjeta-paso,
+.pantalla.contraste .grupo-ajuste,
+.pantalla.contraste .regla-fraude{background: #000; color: #FFF176;}
+.pantalla.contraste .boton-menu small{color: #FFE28A;}
+.pantalla.contraste .icono{background: #1A1A00 !important;}
+.pantalla.contraste .consejo{background: #0A2A14; color: #B9F6CA;}
+.pantalla.contraste .alerta-paso{background: #33000A; color: #FF8A80;}
+.pantalla.contraste .boton-anterior{background: #222; color: #FFF176; box-shadow: 0 4px 0 #555;}
+.pantalla.contraste .boton-opcion{background: #000; color: #FFF176;}
+.pantalla.contraste .boton-opcion.activo{background: #FFF176; color: #000; border-color: #FFF176;}
+.pantalla.contraste .progreso-barra{background: #333;}
+.pantalla.contraste .regla-fraude p{color: #FFE28A;}
+/* Bugs de alto contraste: --tinta se vuelve amarillo, y quedaba amarillo sobre ámbar (1.6:1)
+   en "Siguiente"; y "Paso 1 de 6" era verde oscuro sobre negro (2.1:1) */
+.pantalla.contraste .boton-siguiente,
+.pantalla.contraste .msg-accion{background: #FFF176; color: #000; box-shadow: 0 4px 0 #8A8000;}
+.pantalla.contraste .progreso-texto{color: #FFF176;}
+.pantalla.contraste .boton-escuchar{background: #000; color: #B9F6CA; border: 3px solid #B9F6CA; box-shadow: none;}
+.pantalla.contraste .boton-escuchar.hablando{color: #FF8A80; border-color: #FF8A80;}
+.pantalla.contraste .boton-volver{background: #000; border-color: #FFF176; color: #FFF176;}
+.pantalla.contraste .numero-paso{background: #FFF176; color: #000;}
+.pantalla.contraste .regla-fraude{border-color: #FF8A80;}
+.pantalla.contraste .tarjeta-info{background: #000; color: #FFF176;}
+.pantalla.contraste :focus-visible{outline-color: #fff !important;}
+
+/* ---- Asistente en línea ---- */
+/* Antes era un botón flotante que tapaba "Escuchar este paso" y los botones del menú
+   (riesgo de toques accidentales). Ahora es una barra fija al pie que no cubre nada. */
+.boton-asistente{
+    flex-shrink: 0; margin: 0 14px 14px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 56px;
+    background: var(--teal-oscuro); color: #fff;
+    border: 3px solid var(--teal-oscuro); border-radius: var(--radius);
+    padding: 10px 20px;
+    font-family: inherit; font-size: .95em; font-weight: 700; cursor: pointer;
+}
+.boton-asistente:focus-visible{outline: 3px solid var(--ambar); outline-offset: 2px;}
+
+.chat{
+    position: absolute; inset: 0; z-index: 40;
+    background: var(--marfil);
+    display: flex; flex-direction: column;
+}
+/* Cabecera estilo "Asistencia en línea": logo, título y controles Volver / Minimizar / Cerrar */
+.chat-cabecera{
+    background: #2F3B46; color: #fff;
+    padding: 38px 12px 12px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .25);
+}
+.chat-logo{width: 44px; height: 44px; border-radius: 50%; background: #fff; flex-shrink: 0; object-fit: cover;}
+.chat-titulo{
+    flex: 1; min-width: 0; font-family: 'Lexend', sans-serif; font-weight: 600;
+    font-size: min(.9em, 20px); line-height: 1.15; /* tope: con "Muy grande" se cortaba */
+}
+.chat-titulo:focus{outline: none;}
+.chat-titulo:focus-visible{outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 4px;}
+.chat-controles{display: flex; gap: 6px; flex-shrink: 0;}
+.chat-control{
+    width: 56px; min-height: 56px; padding: 4px 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255, 255, 255, .7); border-radius: 12px;
+    font-family: inherit; font-weight: 700; cursor: pointer;
+}
+.chat-control-icono{font-size: 24px; line-height: 1;}
+.chat-control-texto{font-size: 13px; line-height: 1;}   /* fijo: si crece, no caben los 3 botones */
+.chat-control:hover{background: rgba(255, 255, 255, .15);}
+.chat-control.chat-cerrar{background: #B3261E; border-color: #B3261E;}
+.chat-control:focus-visible{outline: 3px solid var(--ambar); outline-offset: 2px;}
+
+.chat-mensajes{
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+}
+/* Bug: con muchos mensajes, la lista de preguntas (overflow: hidden) se encogía a 0 px
+   y solo se veía su borde. Ningún elemento del chat debe encogerse: se hace scroll. */
+.chat-mensajes > *{flex-shrink: 0;}
+.msg{max-width: 92%; border-radius: var(--radius); padding: 14px 16px; line-height: 1.5;}
+.msg-bot{align-self: flex-start; background: var(--teal); color: #fff; border-bottom-left-radius: 6px;}
+.msg-persona{align-self: flex-end; background: #FFF0D2; color: var(--tinta); border: 2px solid var(--ambar); border-bottom-right-radius: 6px; font-weight: 700;}
+.msg-botones{display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;}
+.msg-escuchar, .msg-accion{
+    font-family: inherit; font-size: .85em; font-weight: 700; cursor: pointer;
+    border-radius: 12px; min-height: 52px; padding: 8px 14px; /* antes ~41 px de alto: poco para un pulso tembloroso */
+}
+.msg-botones{gap: 12px;}
+.msg-escuchar{background: var(--teal-oscuro); color: #fff; border: 2px solid #fff;}
+.msg-escuchar.hablando{background: var(--rojo); border-color: var(--rojo);}
+.msg-accion{background: var(--ambar); color: var(--tinta); border: none; box-shadow: 0 3px 0 var(--ambar-oscuro);}
+
+.chat-opciones{
+    display: flex; flex-direction: column;
+    background: #fff; border: 2.5px solid var(--borde); border-radius: var(--radius); overflow: hidden;
+}
+.chat-opcion{
+    text-align: left; background: none; border: none; border-bottom: 1.5px solid var(--borde);
+    padding: 14px 16px; font-family: inherit; font-size: .9em; color: var(--tinta); cursor: pointer;
+}
+.chat-opcion:last-child{border-bottom: none;}
+.chat-opcion:hover{background: #F3EFE2;}
+.chat-mas{
+    align-self: flex-start; background: #fff; color: var(--teal-oscuro);
+    border: 2.5px solid var(--teal); border-radius: 99px; padding: 10px 16px;
+    font-family: inherit; font-size: .85em; font-weight: 700; cursor: pointer;
+}
+.chat-opcion:focus-visible, .chat-mas:focus-visible,
+.msg-escuchar:focus-visible, .msg-accion:focus-visible{outline: 3px solid var(--ambar); outline-offset: -3px;}
+
+/* Caja para escribir, siempre visible abajo */
+.chat-entrada{padding: 10px 14px 16px; border-top: 2px solid var(--borde); background: #fff;}
+.chat-entrada-etiqueta{display: block; font-weight: 700; font-size: .8em; margin-bottom: 8px; color: var(--tinta);}
+.chat-entrada-fila{display: flex; gap: 8px;}
+.chat-entrada input{
+    flex: 1; min-width: 0; min-height: 56px; font-family: inherit; font-size: .9em;
+    padding: 10px 14px; border: 2.5px solid #6B7780; border-radius: 14px; color: var(--tinta); background: #fff;
+}
+.chat-entrada input::placeholder{color: #5A666E;}
+.chat-entrada input:focus{outline: 3px solid var(--teal); outline-offset: 1px;}
+.chat-entrada button{
+    flex-shrink: 0; min-height: 56px; padding: 0 16px; border: none; border-radius: 14px;
+    background: var(--teal); color: #fff; font-family: inherit; font-size: .85em; font-weight: 700; cursor: pointer;
+}
+.chat-entrada button:focus-visible{outline: 3px solid var(--ambar); outline-offset: 2px;}
+.chat-opcion{min-height: 56px;}
+.chat-opcion-escribir{font-weight: 700; color: var(--teal-oscuro);}
+
+/* Asistente en alto contraste */
+.pantalla.contraste .boton-asistente{background: #FFF176; color: #000; border-color: #000;}
+.pantalla.contraste .chat-cabecera{background: #000; border-bottom: 3px solid #FFF176; color: #FFF176;}
+.pantalla.contraste .chat-control{background: #000; color: #FFF176; border-color: #FFF176;}
+.pantalla.contraste .chat-entrada-etiqueta,
+.pantalla.contraste .chat-opcion-escribir{color: #FFF176;}
+.pantalla.contraste .chat-entrada input::placeholder{color: #FFE28A;}
+.pantalla.contraste .msg-bot{background: #000; color: #FFF176; border: 2.5px solid #FFF176;}
+.pantalla.contraste .msg-escuchar{color: #FFF176; border-color: #FFF176;}
+.pantalla.contraste .msg-persona{background: #222; color: #FFF176; border-color: #FFF176;}
+.pantalla.contraste .chat-opciones,
+.pantalla.contraste .chat-opcion,
+.pantalla.contraste .chat-mas,
+.pantalla.contraste .chat-entrada,
+.pantalla.contraste .chat-entrada input{background: #000; color: #FFF176; border-color: #FFF176;}
+.pantalla.contraste .chat-entrada button{background: #FFF176; color: #000;}
+.ic-papeles{background: #FFF0D2;}
+.ic-glosario{background: #E3EDF0;}
+
+/* ---- Papeles y glosario ---- */
+.intro-seccion{font-size: .95em; line-height: 1.5;}
+.tarjeta-info{
+    background: #fff; border: 2.5px solid var(--borde); border-radius: var(--radius); padding: 16px;
+}
+.tarjeta-info h3{font-family: 'Lexend', sans-serif; font-size: 1em; line-height: 1.3; margin-bottom: 8px;}
+.tarjeta-info ul{padding-left: 1.2em; line-height: 1.55;}
+.tarjeta-info li + li{margin-top: 6px;}
+.glosario{display: flex; flex-direction: column; gap: 12px;}
+.glosario dt{font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1.05em; margin-bottom: 4px;}
+.glosario dd{line-height: 1.55;}
+
+/* ---- Sin voz en el navegador: no se muestran botones que no funcionan ---- */
+.sin-voz .boton-escuchar, .sin-voz .msg-escuchar, .sin-voz .solo-con-voz{display: none !important;}
+.aviso-sin-voz{background: #FFF0D2; border: 2.5px solid var(--ambar-oscuro); border-radius: 12px; padding: 12px 14px; font-size: .9em;}
+
+.oculto{display: none !important;}
+
+@media (max-width:900px){
+    body{padding: 16px 8px; gap: 24px;}
+    .presentacion{max-width: 400px; text-align: center;}
+    .presentacion .logo{justify-content: center; font-size: 34px;}
+    .telefono{height: 88vh;}
+}
+
+/* En celulares reales: la app ocupa toda la pantalla, sin marco de teléfono */
+@media (max-width: 500px){
+    body{padding: 0; gap: 0; flex-direction: column; align-items: stretch;}
+    .presentacion{order: 2; max-width: none; padding: 24px 16px 32px; text-align: left;}
+    .presentacion .logo{justify-content: flex-start; font-size: 30px;}
+    .telefono{width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+        border-radius: 0; padding: 0; box-shadow: none; background: none;}
+    .notch{display: none;}
+    .pantalla{border-radius: 0;}
+    .barra{padding-top: max(14px, env(safe-area-inset-top));}
+    .chat-cabecera{padding-top: max(14px, env(safe-area-inset-top));}
+    .chat-entrada{padding-bottom: max(18px, env(safe-area-inset-bottom));}
+    .boton-asistente{margin-bottom: max(14px, env(safe-area-inset-bottom));}
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{transition: none !important;}
+}
+/* ===== Versión PHP (sin JavaScript) =====
+   Los botones ahora son enlaces <a> o formularios; se ven igual que antes. */
+.form-boton{display: contents;}
+a.boton-menu, a.boton-volver, a.boton-nav{text-decoration: none;}
+a.boton-volver{color: #fff;}
+a.boton-menu{color: var(--tinta);}
+.boton-nav{display: flex; align-items: center; justify-content: center; text-align: center;}
+a.boton-nav:active{transform: translateY(3px); box-shadow: none;}
+.boton-nav.deshabilitado{opacity: .4; cursor: not-allowed;}
+.chat-opcion{width: 100%; border-bottom: 1.5px solid var(--borde) !important;}
+.chat-opciones .form-boton:last-child .chat-opcion{border-bottom: none !important;}
+.pantalla.contraste a.boton-menu{color: #FFF176;}
